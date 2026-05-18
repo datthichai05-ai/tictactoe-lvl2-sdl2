@@ -1,0 +1,14 @@
+Tic-tac-toe Game (Version: 0.4.<STUDENT_ID> by baluong.87)
+------------------------------------------------
+[INFO] - [2026-05-06 17:43:02] Logger initialized!
+[INFO] - [2026-05-06 17:43:02] Terminal Renderer initialized!
+[INFO] - [2026-05-06 17:43:02] Terminal Interaction initialized!
+[INFO] - [2026-05-06 17:43:02] Infra initialized!
+[INFO] - [2026-05-06 17:43:02] Engine initializing . . .
+[WARN] - [2026-05-06 17:43:02] Some functions is not implemented. Cleaning up...
+[INFO] - [2026-05-06 17:43:02] Engine closing . . .
+[INFO] - [2026-05-06 17:43:02] fallback using 'std::cin' input stream.
+[INFO] - [2026-05-06 17:43:02] Engine closed!
+[INFO] - [2026-05-06 17:43:02] Engine destroyed!
+[INFO] - [2026-05-06 17:43:02] Infra destroyed!
+[INFO] - [2026-05-06 17:43:02] Logger closing . . .
