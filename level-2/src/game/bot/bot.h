@@ -12,26 +12,26 @@
 /* ---------- Declarations ---------- */
 
 /**
- * MÃ´ táº£:
- *   Class Bot lÃ  abstract base class cho táº¥t cáº£ cÃ¡c bot trong game.
- *   CÃ¡c bot cá»¥ thá»ƒ (Easy, Medium, Hard, ...) sáº½ káº¿ thá»«a class nÃ y
- *   vÃ  implement hÃ m getMove().
+ * Mô tả:
+ *   Class Bot là abstract base class cho tất cả các bot trong game.
+ *   Các bot cụ thể (Easy, Medium, Hard, ...) sẽ kế thừa class này
+ *   và implement hàm getMove().
  *
- *   Bot chá»‹u trÃ¡ch nhiá»‡m:
- *   - PhÃ¢n tÃ­ch tráº¡ng thÃ¡i board
- *   - Quyáº¿t Ä‘á»‹nh nÆ°á»›c Ä‘i tiáº¿p theo
+ *   Bot chịu trách nhiệm:
+ *   - Phân tích trạng thái board
+ *   - Quyết định nước đi tiếp theo
  *
- * Äáº§u vÃ o:
- *   - Tráº¡ng thÃ¡i board, kÃ­ch thÆ°á»›c, goal
+ * Đầu vào:
+ *   - Trạng thái board, kích thước, goal
  *
- * Äáº§u ra:
- *   - Má»™t nÆ°á»›c Ä‘i (row, col)
+ * Đầu ra:
+ *   - Một nước đi (row, col)
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - KhÃ´ng cÃ³ (chá»‰ Ä‘á»c board)
+ * Tác dụng phụ:
+ *   - Không có (chỉ đọc board)
  *
  * NOTE:
- *   - ÄÃ¢y lÃ  abstract class (cÃ³ hÃ m pure virtual)
+ *   - Đây là abstract class (có hàm pure virtual)
  */
 class Bot {
    protected:
@@ -41,47 +41,47 @@ class Bot {
 
    public:
     /**
-     * MÃ´ táº£:
-     *   Constructor khá»Ÿi táº¡o bot.
+     * Mô tả:
+     *   Constructor khởi tạo bot.
      *
-     * Äáº§u vÃ o:
-     *   - _level: má»©c Ä‘á»™ bot
-     *   - _symbol: kÃ½ hiá»‡u bot
+     * Đầu vào:
+     *   - _level: mức độ bot
+     *   - _symbol: ký hiệu bot
      *
-     * Äáº§u ra:
-     *   - KhÃ´ng cÃ³
+     * Đầu ra:
+     *   - Không có
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - Thiáº¿t láº­p symbol vÃ  op_symbol
+     * Tác dụng phụ:
+     *   - Thiết lập symbol và op_symbol
      *
      * NOTE:
-     *   - op_symbol thÆ°á»ng lÃ  kÃ½ hiá»‡u cÃ²n láº¡i ('X' <-> 'O')
+     *   - op_symbol thường là ký hiệu còn lại ('X' <-> 'O')
      */
     Bot(const BotLevel& _level, const char& _symbol);
 
     /**
-     * MÃ´ táº£:
-     *   Destructor áº£o Ä‘á»ƒ Ä‘áº£m báº£o polymorphism hoáº¡t Ä‘á»™ng Ä‘Ãºng.
+     * Mô tả:
+     *   Destructor ảo để đảm bảo polymorphism hoạt động đúng.
      */
     virtual ~Bot();
 
     /**
-     * MÃ´ táº£:
-     *   HÃ m quyáº¿t Ä‘á»‹nh nÆ°á»›c Ä‘i cá»§a bot.
+     * Mô tả:
+     *   Hàm quyết định nước đi của bot.
      *
-     * Äáº§u vÃ o:
-     *   - board: tráº¡ng thÃ¡i bÃ n cá»
-     *   - size: kÃ­ch thÆ°á»›c board
-     *   - goal: sá»‘ quÃ¢n cáº§n Ä‘á»ƒ tháº¯ng
+     * Đầu vào:
+     *   - board: trạng thái bàn cờ
+     *   - size: kích thước board
+     *   - goal: số quân cần để thắng
      *
-     * Äáº§u ra:
-     *   - pII: cáº·p (row, col) lÃ  nÆ°á»›c Ä‘i
+     * Đầu ra:
+     *   - pII: cặp (row, col) là nước đi
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - KhÃ´ng cÃ³
+     * Tác dụng phụ:
+     *   - Không có
      *
      * NOTE:
-     *   - Pháº£i Ä‘Æ°á»£c implement bá»Ÿi cÃ¡c class káº¿ thá»«a
+     *   - Phải được implement bởi các class kế thừa
      */
     virtual pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) = 0;
 };
