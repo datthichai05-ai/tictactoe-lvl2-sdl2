@@ -15,26 +15,26 @@
 /* ---------- Definitions ---------- */
 
 /**
- * MÃ´ táº£:
- *   Constructor cá»§a BotLevel2.
+ * Mô tả:
+ *   Constructor của BotLevel2.
  */
 BotLevel2::BotLevel2(const BotLevel& _level, const char& _symbol)
     : BotLevel1(_level, _symbol) {
 }
 
 /**
- * MÃ´ táº£:
- *   Destructor cá»§a BotLevel2.
+ * Mô tả:
+ *   Destructor của BotLevel2.
  */
 BotLevel2::~BotLevel2() {
 }
 
 /**
- * MÃ´ táº£:
- *   Tráº£ vá» nÆ°á»›c Ä‘i cá»§a bot MEDIUM.
+ * Mô tả:
+ *   Trả về nước đi của bot MEDIUM.
  *
- * Hoan thien:
- *   - Gá»i heuristic Ä‘á»ƒ chá»n nÆ°á»›c Ä‘i
+ * TODO:
+ *   - Gọi heuristic để chọn nước đi
  */
 pII BotLevel2::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: gá»i simple_heuristic vá»›i symbol vÃ  op_symbol
@@ -42,16 +42,16 @@ pII BotLevel2::getMove(char board[][BOARD_N_MAX], const int size, const int goal
 }
 
 /**
- * MÃ´ táº£:
- *   Heuristic Ä‘Æ¡n giáº£n:
- *   - Æ¯u tiÃªn tháº¯ng
- *   - Cháº·n Ä‘á»‘i thá»§
+ * Mô tả:
+ *   Heuristic đơn giản:
+ *   - Ưu tiên thắng
+ *   - Chặn đối thủ
  *   - Fallback random
  *
- * Hoan thien:
- *   - BÆ°á»›c 1: kiá»ƒm tra nÆ°á»›c tháº¯ng
- *   - BÆ°á»›c 2: kiá»ƒm tra nÆ°á»›c cháº·n
- *   - BÆ°á»›c 3: chá»n random náº¿u khÃ´ng cÃ³
+ * TODO:
+ *   - Bước 1: kiểm tra nước thắng
+ *   - Bước 2: kiểm tra nước chặn
+ *   - Bước 3: chọn random nếu không có
  */
 pII BotLevel2::simple_heuristic(char board[][BOARD_N_MAX], const int size, const int goal, const char botSymbol, const char playerSymbol, EndRule rule) {
     // Hoan thien: implement heuristic

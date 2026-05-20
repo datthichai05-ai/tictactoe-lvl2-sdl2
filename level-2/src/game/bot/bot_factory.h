@@ -13,47 +13,47 @@
 /* ---------- Declarations ---------- */
 
 /**
- * MÃ´ táº£:
- *   BotFactory lÃ  lá»›p chá»‹u trÃ¡ch nhiá»‡m táº¡o (instantiate) cÃ¡c Ä‘á»‘i tÆ°á»£ng Bot
- *   dá»±a trÃªn BotLevel Ä‘Æ°á»£c chá»n.
+ * Mô tả:
+ *   BotFactory là lớp chịu trách nhiệm tạo (instantiate) các đối tượng Bot
+ *   dựa trên BotLevel được chọn.
  *
- *   GiÃºp tÃ¡ch logic khá»Ÿi táº¡o bot ra khá»i Engine:
- *   - Engine khÃ´ng cáº§n biáº¿t chi tiáº¿t cÃ¡c class bot cá»¥ thá»ƒ
- *   - Dá»… má»Ÿ rá»™ng thÃªm bot má»›i (chá»‰ cáº§n sá»­a factory)
+ *   Giúp tách logic khởi tạo bot ra khỏi Engine:
+ *   - Engine không cần biết chi tiết các class bot cụ thể
+ *   - Dễ mở rộng thêm bot mới (chỉ cần sửa factory)
  *
- * Äáº§u vÃ o:
- *   - level: má»©c Ä‘á»™ bot (EASY, MEDIUM, HARD, ...)
- *   - symbol: kÃ½ hiá»‡u cá»§a bot ('X' hoáº·c 'O')
+ * Đầu vào:
+ *   - level: mức độ bot (EASY, MEDIUM, HARD, ...)
+ *   - symbol: ký hiệu của bot ('X' hoặc 'O')
  *
- * Äáº§u ra:
- *   - Con trá» Bot* tÆ°Æ¡ng á»©ng vá»›i level
+ * Đầu ra:
+ *   - Con trỏ Bot* tương ứng với level
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - Cáº¥p phÃ¡t bá»™ nhá»› Ä‘á»™ng (new Bot)
+ * Tác dụng phụ:
+ *   - Cấp phát bộ nhớ động (new Bot)
  *
  * NOTE:
- *   - Caller chá»‹u trÃ¡ch nhiá»‡m delete con trá» tráº£ vá»
- *   - CÃ³ thá»ƒ má»Ÿ rá»™ng báº±ng cÃ¡ch thÃªm case trong createBot
+ *   - Caller chịu trách nhiệm delete con trỏ trả về
+ *   - Có thể mở rộng bằng cách thêm case trong createBot
  */
 class BotFactory {
    public:
     /**
-     * MÃ´ táº£:
-     *   Táº¡o bot tÆ°Æ¡ng á»©ng vá»›i level.
+     * Mô tả:
+     *   Tạo bot tương ứng với level.
      *
-     * Äáº§u vÃ o:
-     *   - level: má»©c Ä‘á»™ bot
-     *   - symbol: kÃ½ hiá»‡u bot
+     * Đầu vào:
+     *   - level: mức độ bot
+     *   - symbol: ký hiệu bot
      *
-     * Äáº§u ra:
-     *   - Bot*: con trá» tá»›i bot Ä‘Æ°á»£c táº¡o
+     * Đầu ra:
+     *   - Bot*: con trỏ tới bot được tạo
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - Cáº¥p phÃ¡t bá»™ nhá»› Ä‘á»™ng
+     * Tác dụng phụ:
+     *   - Cấp phát bộ nhớ động
      *
-     * Hoan thien:
-     *   - ThÃªm há»— trá»£ cho nhiá»u loáº¡i bot hÆ¡n
-     *   - Xá»­ lÃ½ trÆ°á»ng há»£p level khÃ´ng há»£p lá»‡
+     * TODO:
+     *   - Thêm hỗ trợ cho nhiều loại bot hơn
+     *   - Xử lý trường hợp level không hợp lệ
      */
     static Bot* createBot(BotLevel level, const char& symbol);
 };

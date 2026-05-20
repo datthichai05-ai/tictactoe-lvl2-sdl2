@@ -13,79 +13,79 @@
 /* ---------- Declarations ---------- */
 
 /**
- * MÃ´ táº£:
- *   BotLevel3 lÃ  bot má»©c Ä‘á»™ HARD.
- *   Káº¿ thá»«a tá»« BotLevel2 vÃ  má»Ÿ rá»™ng thÃªm chiáº¿n lÆ°á»£c nÃ¢ng cao.
+ * Mô tả:
+ *   BotLevel3 là bot mức độ HARD.
+ *   Kế thừa từ BotLevel2 và mở rộng thêm chiến lược nâng cao.
  *
- *   Chiáº¿n lÆ°á»£c dá»± kiáº¿n:
- *   - Sá»­ dá»¥ng heuristic máº¡nh hÆ¡n hoáº·c thuáº­t toÃ¡n nhÆ° minimax/alpha-beta
- *   - ÄÃ¡nh giÃ¡ tráº¡ng thÃ¡i board Ä‘á»ƒ chá»n nÆ°á»›c Ä‘i tá»‘i Æ°u
+ *   Chiến lược dự kiến:
+ *   - Sử dụng heuristic mạnh hơn hoặc thuật toán như minimax/alpha-beta
+ *   - Đánh giá trạng thái board để chọn nước đi tối ưu
  *
- * Äáº§u vÃ o:
+ * Đầu vào:
  *   - board, size, goal
  *
- * Äáº§u ra:
- *   - Má»™t nÆ°á»›c Ä‘i tá»‘t nháº¥t cÃ³ thá»ƒ (row, col)
+ * Đầu ra:
+ *   - Một nước đi tốt nhất có thể (row, col)
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - KhÃ´ng cÃ³
+ * Tác dụng phụ:
+ *   - Không có
  *
  * NOTE:
- *   - ÄÃ¢y lÃ  level cao nháº¥t â†’ nÃªn cÃ³ chiáº¿n lÆ°á»£c "cÃ³ suy nghÄ©"
- *   - CÃ³ thá»ƒ tá»‘n nhiá»u thá»i gian tÃ­nh toÃ¡n hÆ¡n
+ *   - Đây là level cao nhất → nên có chiến lược "có suy nghĩ"
+ *   - Có thể tốn nhiều thời gian tính toán hơn
  */
 class BotLevel3 : public BotLevel2 {
    protected:
     /**
-     * MÃ´ táº£:
-     *   HÃ m xá»­ lÃ½ logic nÃ¢ng cao cho bot HARD.
-     *   CÃ³ thá»ƒ chá»©a:
+     * Mô tả:
+     *   Hàm xử lý logic nâng cao cho bot HARD.
+     *   Có thể chứa:
      *   - minimax
      *   - alpha-beta pruning
      *   - heuristic scoring
      *
-     * Äáº§u vÃ o:
-     *   - board: tráº¡ng thÃ¡i bÃ n cá»
-     *   - size: kÃ­ch thÆ°á»›c
-     *   - goal: Ä‘iá»u kiá»‡n tháº¯ng
+     * Đầu vào:
+     *   - board: trạng thái bàn cờ
+     *   - size: kích thước
+     *   - goal: điều kiện thắng
      *
-     * Äáº§u ra:
-     *   - pII: nÆ°á»›c Ä‘i tá»‘i Æ°u
+     * Đầu ra:
+     *   - pII: nước đi tối ưu
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - KhÃ´ng cÃ³
+     * Tác dụng phụ:
+     *   - Không có
      */
     pII hard_level(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule);
 
    public:
     /**
-     * MÃ´ táº£:
-     *   Constructor cá»§a BotLevel3.
+     * Mô tả:
+     *   Constructor của BotLevel3.
      */
     BotLevel3(const BotLevel& _level, const char& _symbol);
 
     /**
-     * MÃ´ táº£:
-     *   Destructor cá»§a BotLevel3.
+     * Mô tả:
+     *   Destructor của BotLevel3.
      */
     ~BotLevel3() override;
 
     /**
-     * MÃ´ táº£:
-     *   Láº¥y nÆ°á»›c Ä‘i cá»§a bot HARD.
+     * Mô tả:
+     *   Lấy nước đi của bot HARD.
      *
-     *   Thá»© tá»± Æ°u tiÃªn cÃ³ thá»ƒ:
-     *   1. DÃ¹ng thuáº­t toÃ¡n nÃ¢ng cao (hard_level)
-     *   2. Fallback vá» logic cá»§a BotLevel2 náº¿u cáº§n
+     *   Thứ tự ưu tiên có thể:
+     *   1. Dùng thuật toán nâng cao (hard_level)
+     *   2. Fallback về logic của BotLevel2 nếu cần
      *
-     * Äáº§u vÃ o:
+     * Đầu vào:
      *   - board, size, goal
      *
-     * Äáº§u ra:
-     *   - pII: nÆ°á»›c Ä‘i
+     * Đầu ra:
+     *   - pII: nước đi
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - KhÃ´ng cÃ³
+     * Tác dụng phụ:
+     *   - Không có
      */
     pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) override;
 };

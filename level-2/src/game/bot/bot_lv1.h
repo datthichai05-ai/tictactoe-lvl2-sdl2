@@ -13,80 +13,79 @@
 /* ---------- Declarations ---------- */
 
 /**
- * MÃ´ táº£:
- *   BotLevel1 lÃ  bot má»©c Ä‘á»™ EASY.
- *   Chiáº¿n lÆ°á»£c chÃ­nh:
- *   - Chá»n nÆ°á»›c Ä‘i ngáº«u nhiÃªn trong cÃ¡c Ã´ cÃ²n trá»‘ng.
+ * Mô tả:
+ *   BotLevel1 là bot mức độ EASY.
+ *   Chiến lược chính:
+ *   - Chọn nước đi ngẫu nhiên trong các ô còn trống.
  *
- * Äáº§u vÃ o:
- *   - Tráº¡ng thÃ¡i board, size, goal
+ * Đầu vào:
+ *   - Trạng thái board, size, goal
  *
- * Äáº§u ra:
- *   - Má»™t nÆ°á»›c Ä‘i há»£p lá»‡ (row, col)
+ * Đầu ra:
+ *   - Một nước đi hợp lệ (row, col)
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - KhÃ´ng cÃ³
+ * Tác dụng phụ:
+ *   - Không có
  *
  * NOTE:
- *   - ÄÃ¢y lÃ  bot Ä‘Æ¡n giáº£n, khÃ´ng cÃ³ chiáº¿n lÆ°á»£c thÃ´ng minh
- *   - PhÃ¹ há»£p Ä‘á»ƒ test hoáº·c lÃ m baseline
+ *   - Đây là bot đơn giản, không có chiến lược thông minh
+ *   - Phù hợp để test hoặc làm baseline
  */
 class BotLevel1 : public Bot {
    protected:
     /**
-     * MÃ´ táº£:
-     *   Chá»n ngáº«u nhiÃªn má»™t Ã´ trá»‘ng trÃªn bÃ n cá».
+     * Mô tả:
+     *   Chọn ngẫu nhiên một ô trống trên bàn cờ.
      *
-     * Äáº§u vÃ o:
-     *   - board: tráº¡ng thÃ¡i bÃ n cá»
-     *   - size: kÃ­ch thÆ°á»›c
+     * Đầu vào:
+     *   - board: trạng thái bàn cờ
+     *   - size: kích thước
      *
-     * Äáº§u ra:
-     *   - pII: (row, col) cá»§a Ã´ Ä‘Æ°á»£c chá»n
+     * Đầu ra:
+     *   - pII: (row, col) của ô được chọn
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - KhÃ´ng cÃ³
+     * Tác dụng phụ:
+     *   - Không có
      *
      * NOTE:
-     *   - Cáº§n Ä‘áº£m báº£o Ã´ Ä‘Æ°á»£c chá»n lÃ  há»£p lá»‡
+     *   - Cần đảm bảo ô được chọn là hợp lệ
      */
     pII random_pick(char board[][BOARD_N_MAX], const int size);
 
    public:
     /**
-     * MÃ´ táº£:
-     *   Constructor cá»§a BotLevel1.
+     * Mô tả:
+     *   Constructor của BotLevel1.
      *
-     * Äáº§u vÃ o:
-     *   - _level: má»©c Ä‘á»™ bot (EASY)
-     *   - _symbol: kÃ½ hiá»‡u bot
+     * Đầu vào:
+     *   - _level: mức độ bot (EASY)
+     *   - _symbol: ký hiệu bot
      *
-     * Äáº§u ra:
-     *   - KhÃ´ng cÃ³
+     * Đầu ra:
+     *   - Không có
      */
     BotLevel1(const BotLevel& _level, const char& _symbol);
-
     /**
-     * MÃ´ táº£:
-     *   Destructor cá»§a BotLevel1.
+     * Mô tả:
+     *   Destructor của BotLevel1.
      */
     ~BotLevel1() override;
 
     /**
-     * MÃ´ táº£:
-     *   Láº¥y nÆ°á»›c Ä‘i tiáº¿p theo cá»§a bot.
-     *   Vá»›i level EASY â†’ thÆ°á»ng chá»‰ gá»i random_pick.
+     * Mô tả:
+     *   Lấy nước đi tiếp theo của bot.
+     *   Với level EASY → thường chỉ gọi random_pick.
      *
-     * Äáº§u vÃ o:
-     *   - board: tráº¡ng thÃ¡i bÃ n cá»
-     *   - size: kÃ­ch thÆ°á»›c
-     *   - goal: sá»‘ quÃ¢n cáº§n Ä‘á»ƒ tháº¯ng (Ã­t dÃ¹ng trong level nÃ y)
+     * Đầu vào:
+     *   - board: trạng thái bàn cờ
+     *   - size: kích thước
+     *   - goal: số quân cần để thắng (ít dùng trong level này)
      *
-     * Äáº§u ra:
-     *   - pII: nÆ°á»›c Ä‘i (row, col)
+     * Đầu ra:
+     *   - pII: nước đi (row, col)
      *
-     * TÃ¡c dá»¥ng phá»¥:
-     *   - KhÃ´ng cÃ³
+     * Tác dụng phụ:
+     *   - Không có
      */
     pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) override;
 };

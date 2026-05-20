@@ -16,54 +16,54 @@
 /* ---------- Definitions ---------- */
 
 /**
- * MÃ´ táº£:
- *   Constructor cá»§a BotLevel1.
+ * Mô tả:
+ *   Constructor của BotLevel1.
  *
- * Äáº§u vÃ o:
- *   - _level: má»©c Ä‘á»™ bot
- *   - _symbol: kÃ½ hiá»‡u bot
+ * Đầu vào:
+ *   - _level: mức độ bot
+ *   - _symbol: ký hiệu bot
  *
- * Äáº§u ra:
- *   - KhÃ´ng cÃ³
+ * Đầu ra:
+ *   - Không có
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - Gá»i constructor cá»§a lá»›p cha Bot
+ * Tác dụng phụ:
+ *   - Gọi constructor của lớp cha Bot
  */
 BotLevel1::BotLevel1(const BotLevel& _level, const char& _symbol)
     : Bot(_level, _symbol) {
 }
 
 /**
- * MÃ´ táº£:
- *   Destructor cá»§a BotLevel1.
+ * Mô tả:
+ *   Destructor của BotLevel1.
  *
- * Äáº§u vÃ o:
- *   - KhÃ´ng cÃ³
+ * Đầu vào:
+ *   - Không có
  *
- * Äáº§u ra:
- *   - KhÃ´ng cÃ³
+ * Đầu ra:
+ *   - Không có
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - KhÃ´ng cÃ³
+ * Tác dụng phụ:
+ *   - Không có
  */
 BotLevel1::~BotLevel1() {
 }
 
 /**
- * MÃ´ táº£:
- *   Tráº£ vá» nÆ°á»›c Ä‘i cá»§a bot level EASY.
+ * Mô tả:
+ *   Trả về nước đi của bot level EASY.
  *
- * Äáº§u vÃ o:
+ * Đầu vào:
  *   - board, size, goal
  *
- * Äáº§u ra:
- *   - pII: nÆ°á»›c Ä‘i (row, col)
+ * Đầu ra:
+ *   - pII: nước đi (row, col)
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - KhÃ´ng cÃ³
+ * Tác dụng phụ:
+ *   - Không có
  *
- * Hoan thien:
- *   - Sá»­ dá»¥ng chiáº¿n lÆ°á»£c Ä‘Æ¡n giáº£n (random)
+ * TODO:
+ *   - Sử dụng chiến lược đơn giản (random)
  */
 pII BotLevel1::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: cÃ³ thá»ƒ má»Ÿ rá»™ng logic trong tÆ°Æ¡ng lai
@@ -74,23 +74,23 @@ pII BotLevel1::getMove(char board[][BOARD_N_MAX], const int size, const int goal
 }
 
 /**
- * MÃ´ táº£:
- *   Chá»n ngáº«u nhiÃªn má»™t Ã´ trá»‘ng trÃªn bÃ n cá».
+ * Mô tả:
+ *   Chọn ngẫu nhiên một ô trống trên bàn cờ.
  *
- * Äáº§u vÃ o:
+ * Đầu vào:
  *   - board, size
  *
- * Äáº§u ra:
- *   - pII: Ã´ Ä‘Æ°á»£c chá»n
+ * Đầu ra:
+ *   - pII: ô được chọn
  *
- * TÃ¡c dá»¥ng phá»¥:
- *   - CÃ³ thá»ƒ log debug
+ * Tác dụng phụ:
+ *   - Có thể log debug
  *
- * Hoan thien:
- *   - BÆ°á»›c 1: Duyá»‡t toÃ n bá»™ board Ä‘á»ƒ thu tháº­p cÃ¡c Ã´ trá»‘ng
- *   - BÆ°á»›c 2: Náº¿u khÃ´ng cÃ³ Ã´ â†’ return (-1, -1)
- *   - BÆ°á»›c 3: Random chá»n má»™t Ã´ trong danh sÃ¡ch
- *   - TrÆ°á»ng há»£p biÃªn: board Ä‘áº§y
+ * TODO:
+ *   - Bước 1: Duyệt toàn bộ board để thu thập các ô trống
+ *   - Bước 2: Nếu không có ô → return (-1, -1)
+ *   - Bước 3: Random chọn một ô trong danh sách
+ *   - Trường hợp biên: board đầy
  */
 pII BotLevel1::random_pick(char board[][BOARD_N_MAX], const int size) {
     // Hoan thien: implement random pick

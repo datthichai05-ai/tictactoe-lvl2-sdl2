@@ -18,27 +18,27 @@
 /* ---------- Definitions ---------- */
 
 /**
- * MÃ´ táº£:
- *   Constructor cá»§a BotLevel3.
+ * Mô tả:
+ *   Constructor của BotLevel3.
  */
 BotLevel3::BotLevel3(const BotLevel& _level, const char& _symbol)
     : BotLevel2(_level, _symbol) {
 }
 
 /**
- * MÃ´ táº£:
- *   Destructor cá»§a BotLevel3.
+ * Mô tả:
+ *   Destructor của BotLevel3.
  */
 BotLevel3::~BotLevel3() {
 }
 
 /**
- * MÃ´ táº£:
- *   Tráº£ vá» nÆ°á»›c Ä‘i cá»§a bot HARD.
+ * Mô tả:
+ *   Trả về nước đi của bot HARD.
  *
- * Hoan thien:
- *   - BÆ°á»›c 1: Gá»i hard_level Ä‘á»ƒ tÃ¬m nÆ°á»›c Ä‘i tá»‘i Æ°u
- *   - BÆ°á»›c 2: Náº¿u khÃ´ng tÃ¬m Ä‘Æ°á»£c â†’ fallback vá» logic cá»§a BotLevel2
+ * TODO:
+ *   - Bước 1: Gọi hard_level để tìm nước đi tối ưu
+ *   - Bước 2: Nếu không tìm được → fallback về logic của BotLevel2
  */
 pII BotLevel3::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: gá»i hard_level
@@ -52,18 +52,18 @@ pII BotLevel3::getMove(char board[][BOARD_N_MAX], const int size, const int goal
 }
 
 /**
- * MÃ´ táº£:
- *   Logic nÃ¢ng cao cho bot HARD.
- *   CÃ³ thá»ƒ sá»­ dá»¥ng:
+ * Mô tả:
+ *   Logic nâng cao cho bot HARD.
+ *   Có thể sử dụng:
  *   - minimax
  *   - alpha-beta pruning
  *   - heuristic scoring
  *
- * Hoan thien:
- *   - BÆ°á»›c 1: Duyá»‡t cÃ¡c nÆ°á»›c Ä‘i há»£p lá»‡
- *   - BÆ°á»›c 2: ÄÃ¡nh giÃ¡ tá»«ng nÆ°á»›c (score)
- *   - BÆ°á»›c 3: Chá»n nÆ°á»›c cÃ³ score tá»‘t nháº¥t
- *   - TrÆ°á»ng há»£p biÃªn: khÃ´ng cÃ²n nÆ°á»›c Ä‘i
+ * TODO:
+ *   - Bước 1: Duyệt các nước đi hợp lệ
+ *   - Bước 2: Đánh giá từng nước (score)
+ *   - Bước 3: Chọn nước có score tốt nhất
+ *   - Trường hợp biên: không còn nước đi
  */
 pII BotLevel3::hard_level(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: implement thuáº­t toÃ¡n nÃ¢ng cao
