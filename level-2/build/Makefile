@@ -369,6 +369,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/sdl/audio.obj: src/sdl/audio.cpp.obj
+.PHONY : src/sdl/audio.obj
+
+# target to build an object file
+src/sdl/audio.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/sdl/audio.cpp.obj
+.PHONY : src/sdl/audio.cpp.obj
+
+src/sdl/audio.i: src/sdl/audio.cpp.i
+.PHONY : src/sdl/audio.i
+
+# target to preprocess a source file
+src/sdl/audio.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/sdl/audio.cpp.i
+.PHONY : src/sdl/audio.cpp.i
+
+src/sdl/audio.s: src/sdl/audio.cpp.s
+.PHONY : src/sdl/audio.s
+
+# target to generate assembly for a file
+src/sdl/audio.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\game.dir\build.make CMakeFiles/game.dir/src/sdl/audio.cpp.s
+.PHONY : src/sdl/audio.cpp.s
+
 src/sdl/interaction.obj: src/sdl/interaction.cpp.obj
 .PHONY : src/sdl/interaction.obj
 
@@ -552,6 +576,9 @@ help:
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... src/sdl/audio.obj
+	@echo ... src/sdl/audio.i
+	@echo ... src/sdl/audio.s
 	@echo ... src/sdl/interaction.obj
 	@echo ... src/sdl/interaction.i
 	@echo ... src/sdl/interaction.s

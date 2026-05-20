@@ -26,6 +26,13 @@
  */
 class SDLInteraction : public I_Interaction {
    private:
+    int screenWidth = 800;
+    int screenHeight = 800;
+    int boardPadding = 100;
+    int currentBoardSize = BOARD_N_MIN;
+    int mouseX = 0;
+    int mouseY = 0;
+
     /**
      * Mô tả: Chờ event quit (đóng cửa sổ) từ người dùng.
      * Đầu vào: e - SDL_Event để lưu sự kiện nhận được.
@@ -33,6 +40,14 @@ class SDLInteraction : public I_Interaction {
      * Tác dụng phụ: Block cho đến khi có event.
      */
     bool waitForQuit(SDL_Event& e);
+    bool readNumber(int* value);
+    SDL_Rect boardRect() const;
+    SDL_Rect menuButtonRect(int index) const;
+    SDL_Rect pauseButtonRect() const;
+    SDL_Rect pauseMenuButtonRect(int index) const;
+    SDL_Rect settingsBackRect() const;
+    SDL_Rect settingsSliderRect() const;
+    bool getCellFromMouse(int mouseX, int mouseY, int& row, int& col) const;
 
    public:
     /**
@@ -69,6 +84,17 @@ class SDLInteraction : public I_Interaction {
      * NOTE: Có thể dùng để chờ click hoặc delay frame.
      */
     void pause(int timeout = 0) override;
+
+    MainMenuAction selectMainMenu() override;
+
+    SettingsAction handleSettingsInput(int* volume);
+    PauseAction selectPauseMenu();
+    ResultAction selectResultAction();
+    void pumpEvents();
+    bool handleGameConfigInput(GameSetup* setup, int* selectedField, bool* confirmed);
+    bool handleBotConfigInput(GameSetup* setup, int* selectedField, bool* confirmed);
+
+    bool selectGameConfig(GameSetup* setup) override;
 
     /**
      * Mô tả: Nhận input kích thước bàn cờ từ người dùng (qua event).

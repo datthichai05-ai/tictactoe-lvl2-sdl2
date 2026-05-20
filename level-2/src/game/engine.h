@@ -46,6 +46,7 @@ class Engine {
     I_Interaction* iInteraction;  // interaction dùng để nhận input
 
     GameSetup gameSetup;  // chứa thông tin setup ban đầu của game (board size, mode, ...)
+    int settingsVolume = 80;
 
     /**
      * Mô tả:
@@ -61,6 +62,8 @@ class Engine {
      *   - Có thể log lỗi hoặc cảnh báo
      */
     bool sanity_check();
+    void openSettings(bool useGameBackdrop = false);
+    PauseAction openPauseMenu();
 
    public:
     /**
@@ -174,7 +177,8 @@ class Engine {
      * Tác dụng phụ:
      *   - Render UI kết thúc
      */
-    void endGame(const GameResult& gameResult);
+    ResultAction endGame(const GameResult& gameResult);
+    void resetBoard();
 
     /**
      * Mô tả:

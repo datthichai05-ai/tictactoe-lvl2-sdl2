@@ -9,6 +9,7 @@
 
 #include <exception>
 #include <random>
+#include <string>
 #include <utility>
 
 /* ---------- Global Variables ---------- */
@@ -95,6 +96,8 @@ inline static std::string modeToString(int v) {
  */
 enum class SelectType {
     TITLE_UI,
+    SETTINGS_UI,
+    GAME_CONFIG_UI,
     SIZE_UI,
     GOAL_UI,
     GAME_MODE_UI,
@@ -115,6 +118,19 @@ enum class EndRule {
     OPEN_ONE,  // có ít nhất 1 đầu mở
     OPEN_TWO   // có đúng 2 đầu mở
 };
+
+inline static std::string endRuleToString(int v) {
+    switch ((EndRule)v) {
+        case EndRule::NONE:
+            return "NONE";
+        case EndRule::OPEN_ONE:
+            return "OPEN 1";
+        case EndRule::OPEN_TWO:
+            return "OPEN 2";
+        default:
+            return "?";
+    }
+}
 
 // ---------- Random ----------
 
@@ -154,6 +170,7 @@ struct GameSetup {
     int size;                              // kích thước board
     int goal;                              // số quân cần để thắng
     GameMode mode;                         // chế độ chơi
+    EndRule endRule;                       // quy tắc kết thúc
     BotLevel levels[2];                    // level của 2 player (nếu là bot)
 };
 
@@ -230,3 +247,28 @@ class NotImplementedException : public std::exception {
         return "Functionality not implemented yet";
     }
 };
+
+enum class MainMenuAction {
+    PLAY,
+    SETTINGS,
+    EXIT
+};
+
+enum class SettingsAction {
+    NONE,
+    BACK
+};
+
+enum class PauseAction {
+    RESUME,
+    SETTINGS,
+    EXIT
+};
+
+enum class ResultAction {
+    REPLAY,
+    EXIT_TO_MENU
+};
+
+constexpr int PAUSE_MOVE_ROW = -100;
+constexpr int PAUSE_MOVE_COL = -100;

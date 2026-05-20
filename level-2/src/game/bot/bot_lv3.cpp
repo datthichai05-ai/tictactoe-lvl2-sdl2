@@ -40,15 +40,15 @@ BotLevel3::~BotLevel3() {
  *   - BÆ°á»›c 1: Gá»i hard_level Ä‘á»ƒ tÃ¬m nÆ°á»›c Ä‘i tá»‘i Æ°u
  *   - BÆ°á»›c 2: Náº¿u khÃ´ng tÃ¬m Ä‘Æ°á»£c â†’ fallback vá» logic cá»§a BotLevel2
  */
-pII BotLevel3::getMove(char board[][BOARD_N_MAX], const int size, const int goal) {
+pII BotLevel3::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: gá»i hard_level
     // Hoan thien: fallback náº¿u cáº§n
-    const pII move = hard_level(board, size, goal);
+    const pII move = hard_level(board, size, goal, rule);
     if (move.first >= 0 && move.second >= 0) {
         return move;
     }
 
-    return BotLevel2::getMove(board, size, goal);
+    return BotLevel2::getMove(board, size, goal, rule);
 }
 
 /**
@@ -65,7 +65,7 @@ pII BotLevel3::getMove(char board[][BOARD_N_MAX], const int size, const int goal
  *   - BÆ°á»›c 3: Chá»n nÆ°á»›c cÃ³ score tá»‘t nháº¥t
  *   - TrÆ°á»ng há»£p biÃªn: khÃ´ng cÃ²n nÆ°á»›c Ä‘i
  */
-pII BotLevel3::hard_level(char board[][BOARD_N_MAX], const int size, const int goal) {
+pII BotLevel3::hard_level(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: implement thuáº­t toÃ¡n nÃ¢ng cao
     const int dx[4] = {0, 1, 1, 1};
     const int dy[4] = {1, 0, 1, -1};
@@ -131,7 +131,7 @@ pII BotLevel3::hard_level(char board[][BOARD_N_MAX], const int size, const int g
             }
 
             board[row][col] = symbol;
-            if (Logic::checkWin(board, size, symbol, goal)) {
+            if (Logic::checkWin(board, size, symbol, goal, rule)) {
                 board[row][col] = ' ';
                 return {row, col};
             }
@@ -139,7 +139,7 @@ pII BotLevel3::hard_level(char board[][BOARD_N_MAX], const int size, const int g
             board[row][col] = ' ';
 
             board[row][col] = op_symbol;
-            const bool blocksWin = Logic::checkWin(board, size, op_symbol, goal);
+            const bool blocksWin = Logic::checkWin(board, size, op_symbol, goal, rule);
             const int defendScore = lineScore(row, col, op_symbol);
             board[row][col] = ' ';
 

@@ -65,10 +65,11 @@ BotLevel1::~BotLevel1() {
  * Hoan thien:
  *   - Sá»­ dá»¥ng chiáº¿n lÆ°á»£c Ä‘Æ¡n giáº£n (random)
  */
-pII BotLevel1::getMove(char board[][BOARD_N_MAX], const int size, const int goal) {
+pII BotLevel1::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: cÃ³ thá»ƒ má»Ÿ rá»™ng logic trong tÆ°Æ¡ng lai
     // dÃ¹ng hÃ m random_pick(...)
     (void)goal;
+    (void)rule;
     return random_pick(board, size);
 }
 

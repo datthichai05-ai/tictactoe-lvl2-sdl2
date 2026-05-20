@@ -15,6 +15,8 @@
 
 #include "../utils/helper.h"
 #include "../utils/logger.h"
+#include "../sdl/interaction.h"
+#include "../sdl/renderer.h"
 #include "bot/bot_factory.h"
 #include "logic.h"
 
@@ -106,6 +108,46 @@ bool Engine::sanity_check() {
     return isRendererGood && isInteractionGood;
 }
 
+void Engine::openSettings(bool useGameBackdrop) {
+    auto* sdlRenderer = dynamic_cast<SDLRenderer*>(iRenderer);
+    auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction);
+
+    if (!sdlRenderer || !sdlInteraction) {
+        return;
+    }
+
+    SettingsAction action = SettingsAction::NONE;
+    do {
+        if (useGameBackdrop) {
+            sdlRenderer->showSettingsScreen(settingsVolume, gameSetup.board, gameSetup.size);
+        } else {
+            sdlRenderer->showSettingsScreen(settingsVolume);
+        }
+        action = sdlInteraction->handleSettingsInput(&settingsVolume);
+        sdlRenderer->setAudioVolume(settingsVolume);
+        Logger::log(std::format("settings volume = {}", settingsVolume), Logger::Level::DEBUG);
+    } while (action != SettingsAction::BACK);
+}
+
+PauseAction Engine::openPauseMenu() {
+    auto* sdlRenderer = dynamic_cast<SDLRenderer*>(iRenderer);
+    auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction);
+
+    if (!sdlRenderer || !sdlInteraction) {
+        return PauseAction::RESUME;
+    }
+
+    while (true) {
+        sdlRenderer->showPauseMenuScreen(gameSetup.board, gameSetup.size);
+        PauseAction action = sdlInteraction->selectPauseMenu();
+        if (action == PauseAction::SETTINGS) {
+            openSettings(true);
+            continue;
+        }
+        return action;
+    }
+}
+
 /**
  * Mô tả:
  *   Thiết lập game trước khi bắt đầu:
@@ -130,61 +172,144 @@ void Engine::startGame() {
         return;
     }
 
+    bool isSlected;
+    bool isSDL = dynamic_cast<SDLInteraction*>(iInteraction) != nullptr;
+    gameSetup.endRule = EndRule::NONE;
+
     if (config->interactive) {
         iRenderer->clearScreen();
-        iRenderer->showSelectMenu(SelectType::TITLE_UI);
-        iInteraction->pause();
+
+        if (isSDL) {
+            bool menuDone = false;
+            while (!menuDone) {
+                iRenderer->showSelectMenu(SelectType::TITLE_UI);
+                MainMenuAction menuAction = iInteraction->selectMainMenu();
+
+                switch (menuAction) {
+                    case MainMenuAction::PLAY:
+                        menuDone = true;
+                        break;
+                    case MainMenuAction::SETTINGS:
+                        openSettings();
+                        break;
+                    case MainMenuAction::EXIT:
+                        throw QuitException();
+                }
+            }
+        } else {
+            iRenderer->showSelectMenu(SelectType::TITLE_UI);
+            iInteraction->pause();
+        }
     }
 
-    bool isSlected;
+    if (isSDL) {
+        auto* sdlRenderer = dynamic_cast<SDLRenderer*>(iRenderer);
+        auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction);
+        gameSetup.size = BOARD_N_MIN;
+        gameSetup.goal = 3;
+        gameSetup.mode = GameMode::PVP;
+        gameSetup.endRule = EndRule::NONE;
+        int selectedField = 0;
+        bool confirmed = false;
 
-    // chọn kích thước bàn cờ
-    do {
+        do {
+            bool shouldShowInvalid = false;
+            if (config->interactive && sdlRenderer && sdlInteraction) {
+                sdlRenderer->showGameConfigScreen(gameSetup, selectedField);
+                bool inputHandled = sdlInteraction->handleGameConfigInput(&gameSetup, &selectedField, &confirmed);
+                isSlected = inputHandled && confirmed;
+                shouldShowInvalid = !inputHandled;
+            } else {
+                if (config->interactive)
+                    iRenderer->showSelectMenu(SelectType::GAME_CONFIG_UI);
+
+                isSlected = iInteraction->selectGameConfig(&gameSetup);
+                shouldShowInvalid = !isSlected;
+            }
+
+            if (config->interactive && shouldShowInvalid)
+                iRenderer->showInvalidSelect(SelectType::GAME_CONFIG_UI, 0);
+        } 
+        while (!isSlected);
+    } 
+    else {
+        // chọn kích thước bàn cờ
+        do {
+            if (config->interactive)
+                iRenderer->showSelectMenu(SelectType::SIZE_UI);
+            isSlected = iInteraction->selectSize(&gameSetup.size);
+
+            if (config->interactive && !isSlected)
+                iRenderer->showInvalidSelect(SelectType::SIZE_UI, gameSetup.size);
+        } while (!isSlected);
+
         if (config->interactive)
-            iRenderer->showSelectMenu(SelectType::SIZE_UI);
-        isSlected = iInteraction->selectSize(&gameSetup.size);
+            iRenderer->showValidSelect(SelectType::SIZE_UI, gameSetup.size);
 
-        if (config->interactive && !isSlected)
-            iRenderer->showInvalidSelect(SelectType::SIZE_UI, gameSetup.size);
-    } while (!isSlected);
+        // chọn điều kiện thắng (goal)
+        do {
+            if (config->interactive)
+                iRenderer->showSelectMenu(SelectType::GOAL_UI, gameSetup.size);
+            isSlected = iInteraction->selectGoal(&gameSetup.goal, gameSetup.size);
 
-    if (config->interactive)
-        iRenderer->showValidSelect(SelectType::SIZE_UI, gameSetup.size);
+            if (config->interactive && !isSlected)
+                iRenderer->showInvalidSelect(SelectType::GOAL_UI, gameSetup.goal);
+        } while (!isSlected);
+
+        if (config->interactive)
+            iRenderer->showValidSelect(SelectType::GOAL_UI, gameSetup.goal);
+
+        // chọn mode chơi
+        do {
+            if (config->interactive)
+                iRenderer->showSelectMenu(SelectType::GAME_MODE_UI);
+            isSlected = iInteraction->selectGameMode(&gameSetup.mode);
+
+            if (config->interactive && !isSlected)
+                iRenderer->showInvalidSelect(SelectType::GAME_MODE_UI, (int)gameSetup.mode);
+        } while (!isSlected);
+
+        if (config->interactive)
+            iRenderer->showValidSelect(SelectType::GAME_MODE_UI, (int)gameSetup.mode);
+    }
 
     Logger::log(std::format("user input 'size' = {}", gameSetup.size), Logger::Level::DEBUG);
-
-    // chọn điều kiện thắng (goal)
-    do {
-        if (config->interactive)
-            iRenderer->showSelectMenu(SelectType::GOAL_UI, gameSetup.size);
-        isSlected = iInteraction->selectGoal(&gameSetup.goal, gameSetup.size);
-
-        if (config->interactive && !isSlected)
-            iRenderer->showInvalidSelect(SelectType::GOAL_UI, gameSetup.goal);
-    } while (!isSlected);
-
-    if (config->interactive)
-        iRenderer->showValidSelect(SelectType::GOAL_UI, gameSetup.goal);
-
     Logger::log(std::format("user input 'goal' = {}", gameSetup.goal), Logger::Level::DEBUG);
-
-    // chọn mode chơi
-    do {
-        if (config->interactive)
-            iRenderer->showSelectMenu(SelectType::GAME_MODE_UI);
-        isSlected = iInteraction->selectGameMode(&gameSetup.mode);
-
-        if (config->interactive && !isSlected)
-            iRenderer->showInvalidSelect(SelectType::GAME_MODE_UI, (int)gameSetup.mode);
-    } while (!isSlected);
-
-    if (config->interactive)
-        iRenderer->showValidSelect(SelectType::GAME_MODE_UI, (int)gameSetup.mode);
-
     Logger::log(std::format("user input 'game mode' = {}", modeToString((int)gameSetup.mode)), Logger::Level::DEBUG);
+    Logger::log(std::format("user input 'end rule' = {}", endRuleToString((int)gameSetup.endRule)), Logger::Level::DEBUG);
+
+    if (isSDL && (gameSetup.mode == GameMode::PVE || gameSetup.mode == GameMode::EVE)) {
+        auto* sdlRenderer = dynamic_cast<SDLRenderer*>(iRenderer);
+        auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction);
+        gameSetup.levels[0] = BotLevel::EASY;
+        gameSetup.levels[1] = BotLevel::EASY;
+        int selectedBotField = 0;
+        bool botConfirmed = false;
+
+        do {
+            bool inputHandled = true;
+            if (config->interactive && sdlRenderer && sdlInteraction) {
+                sdlRenderer->showBotConfigScreen(gameSetup, selectedBotField);
+                inputHandled = sdlInteraction->handleBotConfigInput(&gameSetup, &selectedBotField, &botConfirmed);
+                isSlected = inputHandled && botConfirmed;
+            } else {
+                isSlected = true;
+            }
+
+            if (config->interactive && !inputHandled)
+                iRenderer->showInvalidSelect(SelectType::BOT_LEVEL_UI, 0);
+        } while (!isSlected);
+
+        if (gameSetup.mode == GameMode::PVE) {
+            Logger::log(std::format("user input 'bot level' = {}", botToString((int)gameSetup.levels[1])), Logger::Level::DEBUG);
+        } else {
+            Logger::log(std::format("user input 'bot level[0]' = {}", botToString((int)gameSetup.levels[0])), Logger::Level::DEBUG);
+            Logger::log(std::format("user input 'bot level[1]' = {}", botToString((int)gameSetup.levels[1])), Logger::Level::DEBUG);
+        }
+    }
 
     // mode Player vs Bot
-    if (gameSetup.mode == GameMode::PVE) {
+    if (!isSDL && gameSetup.mode == GameMode::PVE) {
         do {
             if (config->interactive)
                 iRenderer->showSelectMenu(SelectType::BOT_LEVEL_UI);
@@ -201,7 +326,7 @@ void Engine::startGame() {
     }
 
     // mode Bot vs Bot
-    if (gameSetup.mode == GameMode::EVE) {
+    if (!isSDL && gameSetup.mode == GameMode::EVE) {
         // bot 0
         do {
             if (config->interactive)
@@ -271,6 +396,7 @@ GameResult Engine::playGame() {
 
     int row, col;
     bool is_running = true;
+    bool isSDL = dynamic_cast<SDLInteraction*>(iInteraction) != nullptr;
     const char symbols[2] = {'X', 'O'};
 
     // xác định player nào là bot
@@ -310,6 +436,11 @@ GameResult Engine::playGame() {
 
         // 1. Get Move
         if (is_bot[player]) {
+            if (isSDL) {
+                if (auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction)) {
+                    sdlInteraction->pumpEvents();
+                }
+            }
             // NOTE: đo thời gian thực thi bot
             pII point = measureExecutionTime(
                 std::format("bot#{}->getMove()", player),
@@ -317,7 +448,8 @@ GameResult Engine::playGame() {
                     return bots[player]->getMove(
                         gameSetup.board,
                         gameSetup.size,
-                        gameSetup.goal);
+                        gameSetup.goal,
+                        gameSetup.endRule);
                 },
                 TIME_ENABLED);
 
@@ -327,8 +459,16 @@ GameResult Engine::playGame() {
             // human input
             bool is_valid = true;
             do {
-                if (config->interactive) iRenderer->showSelectMenu(SelectType::PLAYER_UI);
                 iInteraction->getPlayerMove(&row, &col);
+                if (isSDL && row == PAUSE_MOVE_ROW && col == PAUSE_MOVE_COL) {
+                    PauseAction action = openPauseMenu();
+                    if (action == PauseAction::EXIT) {
+                        throw QuitException();
+                    }
+                    if (config->interactive) iRenderer->displayBoard(gameSetup.board, gameSetup.size);
+                    is_valid = false;
+                    continue;
+                }
                 is_valid = Logic::isValidMove(gameSetup.board, gameSetup.size, row, col);
 
                 if (!is_valid) {
@@ -348,11 +488,21 @@ GameResult Engine::playGame() {
 
         // delay khi bot chơi để dễ quan sát
         if (is_bot[player] and config->interactive) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(SLEEP_TIME));
+            const int stepMs = 50;
+            int elapsedMs = 0;
+            while (elapsedMs < SLEEP_TIME) {
+                if (isSDL) {
+                    if (auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction)) {
+                        sdlInteraction->pumpEvents();
+                    }
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(stepMs));
+                elapsedMs += stepMs;
+            }
         }
 
         // 3. Check result
-        if (Logic::checkWin(gameSetup.board, gameSetup.size, symbols[player], gameSetup.goal)) {
+        if (Logic::checkWin(gameSetup.board, gameSetup.size, symbols[player], gameSetup.goal, gameSetup.endRule)) {
             gameResult.winner = player;
             gameResult.isBot = is_bot[player];
             is_running = false;
@@ -388,13 +538,15 @@ GameResult Engine::playGame() {
  * Tác dụng phụ:
  *   - Render UI và log
  */
-void Engine::endGame(const GameResult& gameResult) {
+ResultAction Engine::endGame(const GameResult& gameResult) {
     Logger::log("[Engine] Ending game . . .");
 
     if (!sanity_check()) {
         Logger::log("[Engine] Game stopped!", Logger::Level::ERROR);
-        return;
+        return ResultAction::EXIT_TO_MENU;
     }
+
+    ResultAction resultAction = ResultAction::EXIT_TO_MENU;
 
     if (config->interactive) {
         iRenderer->clearScreen();
@@ -403,7 +555,7 @@ void Engine::endGame(const GameResult& gameResult) {
         char symbol = (gameResult.winner == 0) ? 'X' : 'O';
 
         // NOTE: lấy danh sách ô tạo thành đường thắng
-        auto winLine = Logic::getWinLine(gameSetup.board, gameSetup.size, symbol, gameSetup.goal);
+        auto winLine = Logic::getWinLine(gameSetup.board, gameSetup.size, symbol, gameSetup.goal, gameSetup.endRule);
 
         if (winLine) {
             std::string s = "[WinLine] cells: ";
@@ -416,8 +568,15 @@ void Engine::endGame(const GameResult& gameResult) {
         }
 
         // hiển thị kết quả cuối cùng
-        iRenderer->showResult(gameResult.winner, gameResult.isBot, winLine ? &(*winLine) : nullptr);
-        iInteraction->pause();
+        if (auto* sdlRenderer = dynamic_cast<SDLRenderer*>(iRenderer)) {
+            sdlRenderer->showResultScreen(gameResult);
+            if (auto* sdlInteraction = dynamic_cast<SDLInteraction*>(iInteraction)) {
+                resultAction = sdlInteraction->selectResultAction();
+            }
+        } else {
+            iRenderer->showResult(gameResult.winner, gameResult.isBot, winLine ? &(*winLine) : nullptr);
+            iInteraction->pause();
+        }
     } else if (config->judge_mode) {
         // mode judge (không interactive)
         iRenderer->printResult(gameResult);
@@ -441,6 +600,11 @@ void Engine::endGame(const GameResult& gameResult) {
     Logger::log(ss.str(), Logger::Level::DEBUG);
 
     Logger::log("[Engine] Game ended!");
+    return resultAction;
+}
+
+void Engine::resetBoard() {
+    Logic::initBoard(gameSetup.board, gameSetup.size);
 }
 
 /**

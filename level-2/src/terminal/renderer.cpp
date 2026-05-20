@@ -33,6 +33,16 @@ void TerminalRenderer::showSelectMenu(SelectType selectType, int context) {
         case SelectType::TITLE_UI:
             std::cout << "========== TIC TAC TOE ==========\n";
             break;
+        case SelectType::GAME_CONFIG_UI:
+            std::cout << "Configure game:\n"
+                      << "Board size (" << BOARD_N_MIN << "-" << BOARD_N_MAX << "):\n"
+                      << "Winning goal (3-size):\n"
+                      << "Game mode:\n"
+                      << "1. PVP (Player vs Player)\n"
+                      << "2. PVE (Player vs Bot)\n"
+                      << "3. EVE (Bot vs Bot)\n"
+                      << "Enter size, goal, and mode on separate lines:\n";
+            break;
         case SelectType::SIZE_UI:
             std::cout << "Enter board size (" << BOARD_N_MIN << "-" << BOARD_N_MAX << "): ";
             break;
@@ -88,6 +98,7 @@ void TerminalRenderer::showValidSelect(SelectType selectType, int context) {
             std::cout << "winning goal: " << context;
             break;
         case SelectType::GAME_MODE_UI:
+        case SelectType::GAME_CONFIG_UI:
             std::cout << "game mode: " << modeToString(context);
             break;
         case SelectType::BOT_LEVEL_UI:
@@ -102,27 +113,33 @@ void TerminalRenderer::showValidSelect(SelectType selectType, int context) {
 }
 
 void TerminalRenderer::displayBoard(const char board[][BOARD_N_MAX], const int size) {
-    std::cout << "   ";
+    // Header cột
+    std::cout << "     ";
     for (int col = 0; col < size; ++col) {
-        std::cout << std::setw(2) << col << ' ';
+        std::cout << std::setw(3) << col << " ";
     }
     std::cout << '\n';
 
-    std::cout << "   ";
+    // Đường kẻ ngang
+    std::cout << "    ";
     for (int col = 0; col < size; ++col) {
         std::cout << "----";
     }
     std::cout << "-\n";
 
     for (int row = 0; row < size; ++row) {
-        std::cout << std::setw(2) << row << " |";
+        // In row index
+        std::cout << std::setw(3) << row << " |";
+
+        // In từng ô
         for (int col = 0; col < size; ++col) {
             const char cell = board[row][col] == '\0' ? ' ' : board[row][col];
-            std::cout << ' ' << cell << '|';
+            std::cout << " " << cell << " |";
         }
         std::cout << '\n';
 
-        std::cout << "   ";
+        // Đường kẻ ngang
+        std::cout << "    ";
         for (int col = 0; col < size; ++col) {
             std::cout << "----";
         }

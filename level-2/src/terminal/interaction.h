@@ -142,6 +142,10 @@ class TerminalInteraction : public I_Interaction {
      */
     void pause(int timeout = 0) override;
 
+    MainMenuAction selectMainMenu() override;
+
+    bool selectGameConfig(GameSetup* setup) override;
+
     /**
      * Mô tả:
      *   Nhập kích thước board.

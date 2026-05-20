@@ -55,7 +55,7 @@ class BotLevel3 : public BotLevel2 {
      * TÃ¡c dá»¥ng phá»¥:
      *   - KhÃ´ng cÃ³
      */
-    pII hard_level(char board[][BOARD_N_MAX], const int size, const int goal);
+    pII hard_level(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule);
 
    public:
     /**
@@ -87,5 +87,5 @@ class BotLevel3 : public BotLevel2 {
      * TÃ¡c dá»¥ng phá»¥:
      *   - KhÃ´ng cÃ³
      */
-    pII getMove(char board[][BOARD_N_MAX], const int size, const int goal) override;
+    pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) override;
 };

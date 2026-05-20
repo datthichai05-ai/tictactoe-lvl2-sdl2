@@ -36,9 +36,9 @@ BotLevel2::~BotLevel2() {
  * Hoan thien:
  *   - Gá»i heuristic Ä‘á»ƒ chá»n nÆ°á»›c Ä‘i
  */
-pII BotLevel2::getMove(char board[][BOARD_N_MAX], const int size, const int goal) {
+pII BotLevel2::getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule) {
     // Hoan thien: gá»i simple_heuristic vá»›i symbol vÃ  op_symbol
-    return simple_heuristic(board, size, goal, symbol, op_symbol);
+    return simple_heuristic(board, size, goal, symbol, op_symbol, rule);
 }
 
 /**
@@ -53,7 +53,7 @@ pII BotLevel2::getMove(char board[][BOARD_N_MAX], const int size, const int goal
  *   - BÆ°á»›c 2: kiá»ƒm tra nÆ°á»›c cháº·n
  *   - BÆ°á»›c 3: chá»n random náº¿u khÃ´ng cÃ³
  */
-pII BotLevel2::simple_heuristic(char board[][BOARD_N_MAX], const int size, const int goal, const char botSymbol, const char playerSymbol) {
+pII BotLevel2::simple_heuristic(char board[][BOARD_N_MAX], const int size, const int goal, const char botSymbol, const char playerSymbol, EndRule rule) {
     // Hoan thien: implement heuristic
     for (int row = 0; row < size; ++row) {
         for (int col = 0; col < size; ++col) {
@@ -62,7 +62,7 @@ pII BotLevel2::simple_heuristic(char board[][BOARD_N_MAX], const int size, const
             }
 
             board[row][col] = botSymbol;
-            const bool canWin = Logic::checkWin(board, size, botSymbol, goal);
+            const bool canWin = Logic::checkWin(board, size, botSymbol, goal, rule);
             board[row][col] = ' ';
 
             if (canWin) {
@@ -78,7 +78,7 @@ pII BotLevel2::simple_heuristic(char board[][BOARD_N_MAX], const int size, const
             }
 
             board[row][col] = playerSymbol;
-            const bool mustBlock = Logic::checkWin(board, size, playerSymbol, goal);
+            const bool mustBlock = Logic::checkWin(board, size, playerSymbol, goal, rule);
             board[row][col] = ' ';
 
             if (mustBlock) {

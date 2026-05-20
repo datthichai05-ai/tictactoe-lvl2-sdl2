@@ -103,10 +103,24 @@ int main(int argc, char* argv[]) {
             // khởi tạo engine (setup ban đầu)
             engine->init();
 
-            // vòng đời game
-            engine->startGame();                         // chuẩn bị bắt đầu game
-            GameResult gameResult = engine->playGame();  // chạy game loop chính
-            engine->endGame(gameResult);                 // xử lý sau khi game kết thúc
+            bool running = true;
+            while (running) {
+                engine->startGame();
+
+                ResultAction resultAction = ResultAction::EXIT_TO_MENU;
+                do {
+                    GameResult gameResult = engine->playGame();
+                    resultAction = engine->endGame(gameResult);
+
+                    if (resultAction == ResultAction::REPLAY) {
+                        engine->resetBoard();
+                    }
+                } while (resultAction == ResultAction::REPLAY);
+
+                if (config.judge_mode || !config.interactive) {
+                    running = false;
+                }
+            }
         }
     } catch (const QuitException& e) {
         // NOTE: bắt tín hiệu quit (ví dụ user thoát game giữa chừng)

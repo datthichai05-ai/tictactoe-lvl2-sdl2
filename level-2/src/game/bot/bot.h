@@ -83,5 +83,5 @@ class Bot {
      * NOTE:
      *   - Pháº£i Ä‘Æ°á»£c implement bá»Ÿi cÃ¡c class káº¿ thá»«a
      */
-    virtual pII getMove(char board[][BOARD_N_MAX], const int size, const int goal) = 0;
+    virtual pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) = 0;
 };

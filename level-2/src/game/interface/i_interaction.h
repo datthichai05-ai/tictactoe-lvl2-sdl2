@@ -78,6 +78,10 @@ class I_Interaction {
      */
     virtual void pause(int timeout = 0) = 0;
 
+    virtual MainMenuAction selectMainMenu() = 0;
+
+    virtual bool selectGameConfig(GameSetup* setup) = 0;
+
     /**
      * Mô tả:
      *   Nhận kích thước bàn cờ từ user.

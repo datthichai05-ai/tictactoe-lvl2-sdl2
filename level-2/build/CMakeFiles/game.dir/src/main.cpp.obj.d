@@ -385,4 +385,6 @@ CMakeFiles/game.dir/src/main.cpp.obj: \
  D:\Download\level-2\level-2\src\sdl/renderer.h \
  C:/msys64/ucrt64/include/SDL2/SDL_image.h \
  C:/msys64/ucrt64/include/SDL2/SDL.h \
- C:/msys64/ucrt64/include/SDL2/SDL_ttf.h
+ C:/msys64/ucrt64/include/SDL2/SDL_ttf.h \
+ D:\Download\level-2\level-2\src\sdl/audio.h \
+ C:/msys64/ucrt64/include/SDL2/SDL_mixer.h

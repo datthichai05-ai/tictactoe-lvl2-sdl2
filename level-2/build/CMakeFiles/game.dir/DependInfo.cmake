@@ -18,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "D:/Download/level-2/level-2/src/game/interface/i_renderer.cpp" "CMakeFiles/game.dir/src/game/interface/i_renderer.cpp.obj" "gcc" "CMakeFiles/game.dir/src/game/interface/i_renderer.cpp.obj.d"
   "D:/Download/level-2/level-2/src/game/logic.cpp" "CMakeFiles/game.dir/src/game/logic.cpp.obj" "gcc" "CMakeFiles/game.dir/src/game/logic.cpp.obj.d"
   "D:/Download/level-2/level-2/src/main.cpp" "CMakeFiles/game.dir/src/main.cpp.obj" "gcc" "CMakeFiles/game.dir/src/main.cpp.obj.d"
+  "D:/Download/level-2/level-2/src/sdl/audio.cpp" "CMakeFiles/game.dir/src/sdl/audio.cpp.obj" "gcc" "CMakeFiles/game.dir/src/sdl/audio.cpp.obj.d"
   "D:/Download/level-2/level-2/src/sdl/interaction.cpp" "CMakeFiles/game.dir/src/sdl/interaction.cpp.obj" "gcc" "CMakeFiles/game.dir/src/sdl/interaction.cpp.obj.d"
   "D:/Download/level-2/level-2/src/sdl/renderer.cpp" "CMakeFiles/game.dir/src/sdl/renderer.cpp.obj" "gcc" "CMakeFiles/game.dir/src/sdl/renderer.cpp.obj.d"
   "D:/Download/level-2/level-2/src/terminal/interaction.cpp" "CMakeFiles/game.dir/src/terminal/interaction.cpp.obj" "gcc" "CMakeFiles/game.dir/src/terminal/interaction.cpp.obj.d"

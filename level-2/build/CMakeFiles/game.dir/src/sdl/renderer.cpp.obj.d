@@ -358,6 +358,8 @@ CMakeFiles/game.dir/src/sdl/renderer.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_numeric.h \
  C:/msys64/ucrt64/include/c++/16.1.0/pstl/glue_numeric_defs.h \
  C:/msys64/ucrt64/include/c++/16.1.0/pstl/execution_defs.h \
+ D:\Download\level-2\level-2\src\sdl\audio.h \
+ C:/msys64/ucrt64/include/SDL2/SDL_mixer.h \
  C:/msys64/ucrt64/include/c++/16.1.0/algorithm \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/stl_algo.h \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/algorithmfwd.h \

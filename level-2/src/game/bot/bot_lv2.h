@@ -52,7 +52,7 @@ class BotLevel2 : public BotLevel1 {
      * TÃ¡c dá»¥ng phá»¥:
      *   - KhÃ´ng cÃ³
      */
-    pII simple_heuristic(char board[][BOARD_N_MAX], const int size, const int goal, const char botSymbol, const char playerSymbol);
+    pII simple_heuristic(char board[][BOARD_N_MAX], const int size, const int goal, const char botSymbol, const char playerSymbol, EndRule rule);
 
    public:
     /**
@@ -81,5 +81,5 @@ class BotLevel2 : public BotLevel1 {
      * TÃ¡c dá»¥ng phá»¥:
      *   - KhÃ´ng cÃ³
      */
-    pII getMove(char board[][BOARD_N_MAX], const int size, const int goal) override;
+    pII getMove(char board[][BOARD_N_MAX], const int size, const int goal, EndRule rule = EndRule::NONE) override;
 };

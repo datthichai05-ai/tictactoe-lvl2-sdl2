@@ -221,11 +221,26 @@ CMakeFiles/game.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/game.dir/src/main.cpp.s"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Download\level-2\level-2\src\main.cpp -o CMakeFiles\game.dir\src\main.cpp.s
 
+CMakeFiles/game.dir/src/sdl/audio.cpp.obj: CMakeFiles/game.dir/flags.make
+CMakeFiles/game.dir/src/sdl/audio.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
+CMakeFiles/game.dir/src/sdl/audio.cpp.obj: D:/Download/level-2/level-2/src/sdl/audio.cpp
+CMakeFiles/game.dir/src/sdl/audio.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/game.dir/src/sdl/audio.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/sdl/audio.cpp.obj -MF CMakeFiles\game.dir\src\sdl\audio.cpp.obj.d -o CMakeFiles\game.dir\src\sdl\audio.cpp.obj -c D:\Download\level-2\level-2\src\sdl\audio.cpp
+
+CMakeFiles/game.dir/src/sdl/audio.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/game.dir/src/sdl/audio.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Download\level-2\level-2\src\sdl\audio.cpp > CMakeFiles\game.dir\src\sdl\audio.cpp.i
+
+CMakeFiles/game.dir/src/sdl/audio.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/game.dir/src/sdl/audio.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Download\level-2\level-2\src\sdl\audio.cpp -o CMakeFiles\game.dir\src\sdl\audio.cpp.s
+
 CMakeFiles/game.dir/src/sdl/interaction.cpp.obj: CMakeFiles/game.dir/flags.make
 CMakeFiles/game.dir/src/sdl/interaction.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/sdl/interaction.cpp.obj: D:/Download/level-2/level-2/src/sdl/interaction.cpp
 CMakeFiles/game.dir/src/sdl/interaction.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/game.dir/src/sdl/interaction.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/game.dir/src/sdl/interaction.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/sdl/interaction.cpp.obj -MF CMakeFiles\game.dir\src\sdl\interaction.cpp.obj.d -o CMakeFiles\game.dir\src\sdl\interaction.cpp.obj -c D:\Download\level-2\level-2\src\sdl\interaction.cpp
 
 CMakeFiles/game.dir/src/sdl/interaction.cpp.i: cmake_force
@@ -240,7 +255,7 @@ CMakeFiles/game.dir/src/sdl/renderer.cpp.obj: CMakeFiles/game.dir/flags.make
 CMakeFiles/game.dir/src/sdl/renderer.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/sdl/renderer.cpp.obj: D:/Download/level-2/level-2/src/sdl/renderer.cpp
 CMakeFiles/game.dir/src/sdl/renderer.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/game.dir/src/sdl/renderer.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/game.dir/src/sdl/renderer.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/sdl/renderer.cpp.obj -MF CMakeFiles\game.dir\src\sdl\renderer.cpp.obj.d -o CMakeFiles\game.dir\src\sdl\renderer.cpp.obj -c D:\Download\level-2\level-2\src\sdl\renderer.cpp
 
 CMakeFiles/game.dir/src/sdl/renderer.cpp.i: cmake_force
@@ -255,7 +270,7 @@ CMakeFiles/game.dir/src/terminal/interaction.cpp.obj: CMakeFiles/game.dir/flags.
 CMakeFiles/game.dir/src/terminal/interaction.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/terminal/interaction.cpp.obj: D:/Download/level-2/level-2/src/terminal/interaction.cpp
 CMakeFiles/game.dir/src/terminal/interaction.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/game.dir/src/terminal/interaction.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/game.dir/src/terminal/interaction.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/terminal/interaction.cpp.obj -MF CMakeFiles\game.dir\src\terminal\interaction.cpp.obj.d -o CMakeFiles\game.dir\src\terminal\interaction.cpp.obj -c D:\Download\level-2\level-2\src\terminal\interaction.cpp
 
 CMakeFiles/game.dir/src/terminal/interaction.cpp.i: cmake_force
@@ -270,7 +285,7 @@ CMakeFiles/game.dir/src/terminal/renderer.cpp.obj: CMakeFiles/game.dir/flags.mak
 CMakeFiles/game.dir/src/terminal/renderer.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/terminal/renderer.cpp.obj: D:/Download/level-2/level-2/src/terminal/renderer.cpp
 CMakeFiles/game.dir/src/terminal/renderer.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/game.dir/src/terminal/renderer.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/game.dir/src/terminal/renderer.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/terminal/renderer.cpp.obj -MF CMakeFiles\game.dir\src\terminal\renderer.cpp.obj.d -o CMakeFiles\game.dir\src\terminal\renderer.cpp.obj -c D:\Download\level-2\level-2\src\terminal\renderer.cpp
 
 CMakeFiles/game.dir/src/terminal/renderer.cpp.i: cmake_force
@@ -285,7 +300,7 @@ CMakeFiles/game.dir/src/utils/config.cpp.obj: CMakeFiles/game.dir/flags.make
 CMakeFiles/game.dir/src/utils/config.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/utils/config.cpp.obj: D:/Download/level-2/level-2/src/utils/config.cpp
 CMakeFiles/game.dir/src/utils/config.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/game.dir/src/utils/config.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/game.dir/src/utils/config.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/utils/config.cpp.obj -MF CMakeFiles\game.dir\src\utils\config.cpp.obj.d -o CMakeFiles\game.dir\src\utils\config.cpp.obj -c D:\Download\level-2\level-2\src\utils\config.cpp
 
 CMakeFiles/game.dir/src/utils/config.cpp.i: cmake_force
@@ -300,7 +315,7 @@ CMakeFiles/game.dir/src/utils/logger.cpp.obj: CMakeFiles/game.dir/flags.make
 CMakeFiles/game.dir/src/utils/logger.cpp.obj: CMakeFiles/game.dir/includes_CXX.rsp
 CMakeFiles/game.dir/src/utils/logger.cpp.obj: D:/Download/level-2/level-2/src/utils/logger.cpp
 CMakeFiles/game.dir/src/utils/logger.cpp.obj: CMakeFiles/game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/game.dir/src/utils/logger.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/game.dir/src/utils/logger.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/game.dir/src/utils/logger.cpp.obj -MF CMakeFiles\game.dir\src\utils\logger.cpp.obj.d -o CMakeFiles\game.dir\src\utils\logger.cpp.obj -c D:\Download\level-2\level-2\src\utils\logger.cpp
 
 CMakeFiles/game.dir/src/utils/logger.cpp.i: cmake_force
@@ -323,6 +338,7 @@ game_OBJECTS = \
 "CMakeFiles/game.dir/src/game/interface/i_renderer.cpp.obj" \
 "CMakeFiles/game.dir/src/game/logic.cpp.obj" \
 "CMakeFiles/game.dir/src/main.cpp.obj" \
+"CMakeFiles/game.dir/src/sdl/audio.cpp.obj" \
 "CMakeFiles/game.dir/src/sdl/interaction.cpp.obj" \
 "CMakeFiles/game.dir/src/sdl/renderer.cpp.obj" \
 "CMakeFiles/game.dir/src/terminal/interaction.cpp.obj" \
@@ -343,6 +359,7 @@ game.exe: CMakeFiles/game.dir/src/game/interface/i_interaction.cpp.obj
 game.exe: CMakeFiles/game.dir/src/game/interface/i_renderer.cpp.obj
 game.exe: CMakeFiles/game.dir/src/game/logic.cpp.obj
 game.exe: CMakeFiles/game.dir/src/main.cpp.obj
+game.exe: CMakeFiles/game.dir/src/sdl/audio.cpp.obj
 game.exe: CMakeFiles/game.dir/src/sdl/interaction.cpp.obj
 game.exe: CMakeFiles/game.dir/src/sdl/renderer.cpp.obj
 game.exe: CMakeFiles/game.dir/src/terminal/interaction.cpp.obj
@@ -351,13 +368,14 @@ game.exe: CMakeFiles/game.dir/src/utils/config.cpp.obj
 game.exe: CMakeFiles/game.dir/src/utils/logger.cpp.obj
 game.exe: CMakeFiles/game.dir/build.make
 game.exe: C:/msys64/ucrt64/lib/libSDL2_ttf.dll.a
+game.exe: C:/msys64/ucrt64/lib/libSDL2_mixer.dll.a
 game.exe: C:/msys64/ucrt64/lib/libmingw32.a
 game.exe: C:/msys64/ucrt64/lib/libSDL2main.a
 game.exe: C:/msys64/ucrt64/lib/libSDL2.dll.a
 game.exe: CMakeFiles/game.dir/linkLibs.rsp
 game.exe: CMakeFiles/game.dir/objects1.rsp
 game.exe: CMakeFiles/game.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX executable game.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Download\level-2\level-2\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable game.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\game.dir\link.txt --verbose=$(VERBOSE)
 	C:\msys64\ucrt64\bin\cmake.exe -E copy_directory D:/Download/level-2/level-2/assets D:/Download/level-2/level-2/build/assets
 

@@ -232,6 +232,18 @@ TicTacToe-LV2_IS_TOP_LEVEL:STATIC=ON
 TicTacToe-LV2_SOURCE_DIR:STATIC=D:/Download/level-2/level-2
 
 //Path to a library.
+pkgcfg_lib_SDL2_MIXER_SDL2:FILEPATH=C:/msys64/ucrt64/lib/libSDL2.dll.a
+
+//Path to a library.
+pkgcfg_lib_SDL2_MIXER_SDL2_mixer:FILEPATH=C:/msys64/ucrt64/lib/libSDL2_mixer.dll.a
+
+//Path to a library.
+pkgcfg_lib_SDL2_MIXER_SDL2main:FILEPATH=C:/msys64/ucrt64/lib/libSDL2main.a
+
+//Path to a library.
+pkgcfg_lib_SDL2_MIXER_mingw32:FILEPATH=C:/msys64/ucrt64/lib/libmingw32.a
+
+//Path to a library.
 pkgcfg_lib_SDL2_SDL2:FILEPATH=C:/msys64/ucrt64/lib/libSDL2.dll.a
 
 //Path to a library.
@@ -418,6 +430,41 @@ SDL2_LIBS:INTERNAL=
 SDL2_LIBS_L:INTERNAL=
 SDL2_LIBS_OTHER:INTERNAL=
 SDL2_LIBS_PATHS:INTERNAL=
+SDL2_MIXER_CFLAGS:INTERNAL=-IC:/msys64/ucrt64/bin/../include/SDL2;-IC:/msys64/ucrt64/bin/../include;-Dmain=SDL_main;-IC:/msys64/ucrt64/bin/../include/opus
+SDL2_MIXER_CFLAGS_I:INTERNAL=
+SDL2_MIXER_CFLAGS_OTHER:INTERNAL=-Dmain=SDL_main
+SDL2_MIXER_FOUND:INTERNAL=1
+SDL2_MIXER_INCLUDEDIR:INTERNAL=C:/msys64/ucrt64/bin/../include
+SDL2_MIXER_INCLUDE_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../include/SDL2;C:/msys64/ucrt64/bin/../include;C:/msys64/ucrt64/bin/../include/opus
+SDL2_MIXER_LDFLAGS:INTERNAL=-LC:/msys64/ucrt64/bin/../lib;-lSDL2_mixer;-lmingw32;-mwindows;-lSDL2main;-lSDL2
+SDL2_MIXER_LDFLAGS_OTHER:INTERNAL=-mwindows
+SDL2_MIXER_LIBDIR:INTERNAL=C:/msys64/ucrt64/bin/../lib
+SDL2_MIXER_LIBRARIES:INTERNAL=SDL2_mixer;mingw32;SDL2main;SDL2
+SDL2_MIXER_LIBRARY_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../lib
+SDL2_MIXER_LIBS:INTERNAL=
+SDL2_MIXER_LIBS_L:INTERNAL=
+SDL2_MIXER_LIBS_OTHER:INTERNAL=
+SDL2_MIXER_LIBS_PATHS:INTERNAL=
+SDL2_MIXER_MODULE_NAME:INTERNAL=SDL2_mixer
+SDL2_MIXER_PREFIX:INTERNAL=C:/msys64/ucrt64/bin/..
+SDL2_MIXER_SDL2_mixer_INCLUDEDIR:INTERNAL=
+SDL2_MIXER_SDL2_mixer_LIBDIR:INTERNAL=
+SDL2_MIXER_SDL2_mixer_PREFIX:INTERNAL=
+SDL2_MIXER_SDL2_mixer_VERSION:INTERNAL=
+SDL2_MIXER_STATIC_CFLAGS:INTERNAL=-IC:/msys64/ucrt64/bin/../include/SDL2;-IC:/msys64/ucrt64/bin/../include;-Dmain=SDL_main;-IC:/msys64/ucrt64/bin/../include/opus
+SDL2_MIXER_STATIC_CFLAGS_I:INTERNAL=
+SDL2_MIXER_STATIC_CFLAGS_OTHER:INTERNAL=-Dmain=SDL_main
+SDL2_MIXER_STATIC_INCLUDE_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../include/SDL2;C:/msys64/ucrt64/bin/../include;C:/msys64/ucrt64/bin/../include/opus
+SDL2_MIXER_STATIC_LDFLAGS:INTERNAL=-LC:/msys64/ucrt64/bin/../lib;-lSDL2_mixer;-lwinmm;-lmingw32;-mwindows;-lSDL2main;-lSDL2;-lm;-lkernel32;-luser32;-lgdi32;-lwinmm;-limm32;-lole32;-loleaut32;-lversion;-luuid;-ladvapi32;-lsetupapi;-lshell32;-ldinput8;-lxmp;-lvorbisfile;-lvorbis;-lm;-lFLAC;-lm;-lssp;-lmpg123;-lshlwapi;-lopusfile;-logg;-lopus;-lm;-lwavpack;-lm
+SDL2_MIXER_STATIC_LDFLAGS_OTHER:INTERNAL=-mwindows
+SDL2_MIXER_STATIC_LIBDIR:INTERNAL=
+SDL2_MIXER_STATIC_LIBRARIES:INTERNAL=SDL2_mixer;winmm;mingw32;SDL2main;SDL2;m;kernel32;user32;gdi32;winmm;imm32;ole32;oleaut32;version;uuid;advapi32;setupapi;shell32;dinput8;xmp;vorbisfile;vorbis;m;FLAC;m;ssp;mpg123;shlwapi;opusfile;ogg;opus;m;wavpack;m
+SDL2_MIXER_STATIC_LIBRARY_DIRS:INTERNAL=C:/msys64/ucrt64/bin/../lib
+SDL2_MIXER_STATIC_LIBS:INTERNAL=
+SDL2_MIXER_STATIC_LIBS_L:INTERNAL=
+SDL2_MIXER_STATIC_LIBS_OTHER:INTERNAL=
+SDL2_MIXER_STATIC_LIBS_PATHS:INTERNAL=
+SDL2_MIXER_VERSION:INTERNAL=2.8.1
 SDL2_MODULE_NAME:INTERNAL=sdl2
 SDL2_PREFIX:INTERNAL=C:/msys64/ucrt64/bin/..
 SDL2_STATIC_CFLAGS:INTERNAL=-IC:/msys64/ucrt64/bin/../include;-IC:/msys64/ucrt64/bin/../include/SDL2;-Dmain=SDL_main
@@ -474,9 +521,19 @@ SDL2_sdl2_LIBDIR:INTERNAL=
 SDL2_sdl2_PREFIX:INTERNAL=
 SDL2_sdl2_VERSION:INTERNAL=
 __pkg_config_arguments_SDL2:INTERNAL=REQUIRED;IMPORTED_TARGET;sdl2
+__pkg_config_arguments_SDL2_MIXER:INTERNAL=REQUIRED;IMPORTED_TARGET;SDL2_mixer
 __pkg_config_arguments_SDL2_TTF:INTERNAL=REQUIRED;IMPORTED_TARGET;SDL2_ttf
 __pkg_config_checked_SDL2:INTERNAL=1
+__pkg_config_checked_SDL2_MIXER:INTERNAL=1
 __pkg_config_checked_SDL2_TTF:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_SDL2_MIXER_SDL2
+pkgcfg_lib_SDL2_MIXER_SDL2-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_SDL2_MIXER_SDL2_mixer
+pkgcfg_lib_SDL2_MIXER_SDL2_mixer-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_SDL2_MIXER_SDL2main
+pkgcfg_lib_SDL2_MIXER_SDL2main-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_SDL2_MIXER_mingw32
+pkgcfg_lib_SDL2_MIXER_mingw32-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_SDL2_SDL2
 pkgcfg_lib_SDL2_SDL2-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_SDL2_SDL2main
